@@ -1,0 +1,126 @@
+:root {
+  --tip-yellow: #FADE01;
+  --tip-black: #262400;
+  --accent-red: #E63946;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --header-height: 90px;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, sans-serif;
+  color: var(--tip-black);
+  background: 
+      linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+      url('TIP-QC.jpg') center/cover no-repeat;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tip-black);
+  color: var(--tip-yellow);
+  height: var(--header-height);
+  padding: 0 20px;
+}
+
+header img {
+  height: 65px;
+  margin-right: 15px;
+}
+
+header span {
+  font-size: 2rem;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  flex: 1;
+  margin-bottom: 80px; 
+}
+
+.card {
+  background: var(--card-bg);
+  border: 2px solid var(--tip-black);
+  border-radius: 8px;
+  width: 300px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.card h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: var(--tip-black);
+}
+
+.card label {
+  margin: 8px 0 4px;
+  font-weight: 500;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.card input {
+  padding: 8px;
+  border: 2px solid var(--tip-black);
+  border-radius: 4px;
+  font-size: 0.95em;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.card button {
+  margin-top: 15px;
+  padding: 10px;
+  font-size: 1em;
+  color: var(--tip-yellow);
+  background: #000; 
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: var(--accent-red);
+}
+
+.result {
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-align: center;
+  color: var(--tip-black);
+}
+
+footer {
+  background: #000;
+  color: var(--tip-yellow);
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9em;
+  margin-top: auto;
+}

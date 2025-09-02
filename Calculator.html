@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>T.I.P. Grade Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Calculator.css">
+</head>
+<body>
+  <header>
+    <img src="tiplogo.jpg" alt="T.I.P. Logo">
+    <span>T.I.P. Grade Calculator</span>
+  </header>
+
+  <main>
+    <!-- Prelim Card -->
+    <div class="card">
+      <h2>Prelim</h2>
+      <label>Quizzes (%)</label>
+      <input placeholder="Quiz 1" id="prelim_quiz1" type="number" min="0" max="100">
+      <input placeholder="Quiz 2" id="prelim_quiz2" type="number" min="0" max="100">
+      <input placeholder="Quiz 3" id="prelim_quiz3" type="number" min="0" max="100">
+      <div class="result" id="prelim_quiz_avg"></div>
+      <label>Assignments (%)</label>
+      <input placeholder="Assignment 1" id="prelim_assign1" type="number" min="0" max="100">
+      <input placeholder="Assignment 2" id="prelim_assign2" type="number" min="0" max="100">
+      <input placeholder="Assignment 3" id="prelim_assign3" type="number" min="0" max="100">
+      <div class="result" id="prelim_assign_avg"></div>
+      <label>Laboratory (%)</label>
+      <input placeholder="Lab 1" id="prelim_lab1" type="number" min="0" max="100">
+      <input placeholder="Lab 2" id="prelim_lab2" type="number" min="0" max="100">
+      <input placeholder="Lab 3" id="prelim_lab3" type="number" min="0" max="100">
+      <div class="result" id="prelim_lab_avg"></div>
+      <label>Exam (%)</label>
+      <input id="prelim_exam" type="number" min="0" max="100">
+      <button id="prelim_btn" onclick="calcPrelim()">Compute Prelim Grade</button>
+      <div class="result" id="prelim_result"></div>
+      <div class="result" id="prelim_gpa"></div>
+      <div class="result" id="prelim_desc"></div>
+    </div>
+
+    <!-- Midterm Card -->
+    <div class="card">
+      <h2>Midterm</h2>
+      <label>Enter Prelim Grade (if known)</label>
+      <input id="mid_pg_input" type="number" min="0" max="100" placeholder="Prelim Grade">
+      <label>Quizzes (%)</label>
+      <input placeholder="Quiz 1" id="mid_quiz1" type="number" min="0" max="100">
+      <input placeholder="Quiz 2" id="mid_quiz2" type="number" min="0" max="100">
+      <input placeholder="Quiz 3" id="mid_quiz3" type="number" min="0" max="100">
+      <div class="result" id="mid_quiz_avg"></div>
+      <label>Assignments (%)</label>
+      <input placeholder="Assignment 1" id="mid_assign1" type="number" min="0" max="100">
+      <input placeholder="Assignment 2" id="mid_assign2" type="number" min="0" max="100">
+      <input placeholder="Assignment 3" id="mid_assign3" type="number" min="0" max="100">
+      <div class="result" id="mid_assign_avg"></div>
+      <label>Laboratory (%)</label>
+      <input placeholder="Lab 1" id="mid_lab1" type="number" min="0" max="100">
+      <input placeholder="Lab 2" id="mid_lab2" type="number" min="0" max="100">
+      <input placeholder="Lab 3" id="mid_lab3" type="number" min="0" max="100">
+      <div class="result" id="mid_lab_avg"></div>
+      <label>Exam (%)</label>
+      <input id="mid_exam" type="number" min="0" max="100">
+      <button id="mid_btn" onclick="calcMidterm()">Compute Midterm Grade</button>
+      <div class="result" id="mid_result"></div>
+      <div class="result" id="mid_gpa"></div>
+      <div class="result" id="mid_desc"></div>
+    </div>
+
+    <!-- Final Card -->
+    <div class="card">
+      <h2>Final</h2>
+      <label>Enter Midterm Grade (if known)</label>
+      <input id="fin_mg_input" type="number" min="0" max="100" placeholder="Midterm Grade">
+      <label>Quizzes (%)</label>
+      <input placeholder="Quiz 1" id="fin_quiz1" type="number" min="0" max="100">
+      <input placeholder="Quiz 2" id="fin_quiz2" type="number" min="0" max="100">
+      <input placeholder="Quiz 3" id="fin_quiz3" type="number" min="0" max="100">
+      <div class="result" id="fin_quiz_avg"></div>
+      <label>Assignments (%)</label>
+      <input placeholder="Assignment 1" id="fin_assign1" type="number" min="0" max="100">
+      <input placeholder="Assignment 2" id="fin_assign2" type="number" min="0" max="100">
+      <input placeholder="Assignment 3" id="fin_assign3" type="number" min="0" max="100">
+      <div class="result" id="fin_assign_avg"></div>
+      <label>Laboratory (%)</label>
+      <input placeholder="Lab 1" id="fin_lab1" type="number" min="0" max="100">
+      <input placeholder="Lab 2" id="fin_lab2" type="number" min="0" max="100">
+      <input placeholder="Lab 3" id="fin_lab3" type="number" min="0" max="100">
+      <div class="result" id="fin_lab_avg"></div>
+      <label>Exam (%)</label>
+      <input id="fin_exam" type="number" min="0" max="100">
+      <button id="fin_btn" onclick="calcFinal()">Compute Final Grade</button>
+      <div class="result" id="fin_result"></div>
+      <div class="result" id="fin_gpa"></div>
+      <div class="result" id="fin_desc"></div>
+    </div>
+  </main>
+
+  <footer>
+    © 2025 Kyle Dominic Yap
+  </footer>
+
+  <script src="Calculator.js"></script>
+</body>
+</html>
