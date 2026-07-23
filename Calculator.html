@@ -4,101 +4,325 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>T.I.P. Grade Calculator</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="Calculator.css">
 </head>
 <body>
   <header>
-    <img src="tiplogo.jpg" alt="T.I.P. Logo">
-    <span>T.I.P. Grade Calculator</span>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="tiplogo.jpg" alt="T.I.P. Logo">
+        <span>T.I.P. Grade Calculator</span>
+      </div>
+      <button id="formula_toggle" class="ghost-btn" onclick="toggleFormulaPanel()" aria-expanded="false" aria-controls="formula_panel">
+        Formula guide
+      </button>
+    </div>
   </header>
+
+  <!-- Progress rail -->
+  <div class="progress-rail" role="list" aria-label="Term progress">
+    <div class="progress-step is-active" id="step_prelim" role="listitem">
+      <span class="step-dot">1</span>
+      <span class="step-label">Prelim</span>
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step" id="step_mid" role="listitem">
+      <span class="step-dot">2</span>
+      <span class="step-label">Midterm</span>
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step" id="step_fin" role="listitem">
+      <span class="step-dot">3</span>
+      <span class="step-label">Final</span>
+    </div>
+  </div>
+
+  <p class="raw-score-tip">Tip: type a percentage (e.g. <strong>85</strong>) or a raw score (e.g. <strong>15/25</strong>) in any Quiz, Assignment, Lab, or Exam field, it will convert automatically.</p>
+
+  <!-- Collapsible formula reference -->
+  <div class="formula-panel" id="formula_panel" hidden>
+    <div class="formula-grid">
+      <div>
+        <strong>CS</strong> (Class Standing)
+        <code>60% Quizzes + 20% Assignments + 20% Laboratory</code>
+      </div>
+      <div>
+        <strong>PG</strong> (Prelim Grade)
+        <code>50% CS + 50% PE</code>
+      </div>
+      <div>
+        <strong>TMG</strong> (Tentative Midterm Grade)
+        <code>50% CS + 50% ME</code>
+        <strong>MG</strong> (Midterm Grade)
+        <code>1/3 PG + 2/3 TMG</code>
+      </div>
+      <div>
+        <strong>TFG</strong> (Tentative Final Grade)
+        <code>50% CS + 50% FE</code>
+        <strong>FG</strong> (Final Grade)
+        <code>1/3 MG + 2/3 TFG</code>
+      </div>
+    </div>
+  </div>
 
   <main>
     <!-- Prelim Card -->
-    <div class="card">
-      <h2>Prelim</h2>
-      <label>Quizzes (%)</label>
-      <input placeholder="Quiz 1" id="prelim_quiz1" type="number" min="0" max="100">
-      <input placeholder="Quiz 2" id="prelim_quiz2" type="number" min="0" max="100">
-      <input placeholder="Quiz 3" id="prelim_quiz3" type="number" min="0" max="100">
-      <div class="result" id="prelim_quiz_avg"></div>
-      <label>Assignments (%)</label>
-      <input placeholder="Assignment 1" id="prelim_assign1" type="number" min="0" max="100">
-      <input placeholder="Assignment 2" id="prelim_assign2" type="number" min="0" max="100">
-      <input placeholder="Assignment 3" id="prelim_assign3" type="number" min="0" max="100">
-      <div class="result" id="prelim_assign_avg"></div>
-      <label>Laboratory (%)</label>
-      <input placeholder="Lab 1" id="prelim_lab1" type="number" min="0" max="100">
-      <input placeholder="Lab 2" id="prelim_lab2" type="number" min="0" max="100">
-      <input placeholder="Lab 3" id="prelim_lab3" type="number" min="0" max="100">
-      <div class="result" id="prelim_lab_avg"></div>
-      <label>Exam (%)</label>
-      <input id="prelim_exam" type="number" min="0" max="100">
-      <button id="prelim_btn" onclick="calcPrelim()">Compute Prelim Grade</button>
-      <div class="result" id="prelim_result"></div>
-      <div class="result" id="prelim_gpa"></div>
-      <div class="result" id="prelim_desc"></div>
-    </div>
+    <section class="card" id="card_prelim" aria-labelledby="prelim_heading">
+      <div class="card-header">
+        <h2 id="prelim_heading">Prelim</h2>
+        <button type="button" class="reset-btn" onclick="resetTerm('prelim')" aria-label="Reset Prelim inputs">Reset</button>
+      </div>
+
+      <fieldset class="group">
+        <legend>Quizzes <span class="weight-tag">60%</span></legend>
+        <div class="input-grid">
+          <div class="input-item">
+          <input placeholder="Quiz 1 (e.g. 85 or 15/25)" id="prelim_quiz1" type="text" inputmode="decimal">
+          <span class="pct-hint" id="prelim_quiz1_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Quiz 2 (e.g. 85 or 15/25)" id="prelim_quiz2" type="text" inputmode="decimal">
+          <span class="pct-hint" id="prelim_quiz2_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Quiz 3 (e.g. 85 or 15/25)" id="prelim_quiz3" type="text" inputmode="decimal">
+          <span class="pct-hint" id="prelim_quiz3_pct"></span>
+        </div>
+        </div>
+        <div class="subresult" id="prelim_quiz_avg">Average: —</div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Assignments <span class="weight-tag">20%</span></legend>
+        <div class="input-grid">
+          <div class="input-item">
+          <input placeholder="Assignment 1 (e.g. 85 or 15/25)" id="prelim_assign1" type="text" inputmode="decimal">
+          <span class="pct-hint" id="prelim_assign1_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Assignment 2 (e.g. 85 or 15/25)" id="prelim_assign2" type="text" inputmode="decimal">
+          <span class="pct-hint" id="prelim_assign2_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Assignment 3 (e.g. 85 or 15/25)" id="prelim_assign3" type="text" inputmode="decimal">
+          <span class="pct-hint" id="prelim_assign3_pct"></span>
+        </div>
+        </div>
+        <div class="subresult" id="prelim_assign_avg">Average: —</div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Laboratory <span class="weight-tag">20%</span></legend>
+        <div class="input-grid">
+          <div class="input-item">
+          <input placeholder="Lab 1 (e.g. 85 or 15/25)" id="prelim_lab1" type="text" inputmode="decimal">
+          <span class="pct-hint" id="prelim_lab1_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Lab 2 (e.g. 85 or 15/25)" id="prelim_lab2" type="text" inputmode="decimal">
+          <span class="pct-hint" id="prelim_lab2_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Lab 3 (e.g. 85 or 15/25)" id="prelim_lab3" type="text" inputmode="decimal">
+          <span class="pct-hint" id="prelim_lab3_pct"></span>
+        </div>
+        </div>
+        <div class="subresult" id="prelim_lab_avg">Average: —</div>
+      </fieldset>
+
+      <div class="cs-display" id="prelim_cs_display">CS: —</div>
+
+      <label for="prelim_exam">Prelim Exam (PE)</label>
+      <div class="input-item">
+        <input id="prelim_exam" type="text" inputmode="decimal" placeholder="0–100 or e.g. 45/50">
+        <span class="pct-hint" id="prelim_exam_pct"></span>
+      </div>
+
+      <button id="prelim_btn" class="primary-btn" onclick="calcPrelim()">Compute Prelim Grade</button>
+
+      <div class="result-panel" id="prelim_result_panel" hidden>
+        <div class="result-grade" id="prelim_result"></div>
+        <div class="result-row" id="prelim_gpa"></div>
+        <div class="result-badge" id="prelim_desc"></div>
+      </div>
+    </section>
 
     <!-- Midterm Card -->
-    <div class="card">
-      <h2>Midterm</h2>
-      <label>Enter Prelim Grade (if known)</label>
-      <input id="mid_pg_input" type="number" min="0" max="100" placeholder="Prelim Grade">
-      <label>Quizzes (%)</label>
-      <input placeholder="Quiz 1" id="mid_quiz1" type="number" min="0" max="100">
-      <input placeholder="Quiz 2" id="mid_quiz2" type="number" min="0" max="100">
-      <input placeholder="Quiz 3" id="mid_quiz3" type="number" min="0" max="100">
-      <div class="result" id="mid_quiz_avg"></div>
-      <label>Assignments (%)</label>
-      <input placeholder="Assignment 1" id="mid_assign1" type="number" min="0" max="100">
-      <input placeholder="Assignment 2" id="mid_assign2" type="number" min="0" max="100">
-      <input placeholder="Assignment 3" id="mid_assign3" type="number" min="0" max="100">
-      <div class="result" id="mid_assign_avg"></div>
-      <label>Laboratory (%)</label>
-      <input placeholder="Lab 1" id="mid_lab1" type="number" min="0" max="100">
-      <input placeholder="Lab 2" id="mid_lab2" type="number" min="0" max="100">
-      <input placeholder="Lab 3" id="mid_lab3" type="number" min="0" max="100">
-      <div class="result" id="mid_lab_avg"></div>
-      <label>Exam (%)</label>
-      <input id="mid_exam" type="number" min="0" max="100">
-      <button id="mid_btn" onclick="calcMidterm()">Compute Midterm Grade</button>
-      <div class="result" id="mid_result"></div>
-      <div class="result" id="mid_gpa"></div>
-      <div class="result" id="mid_desc"></div>
-    </div>
+    <section class="card" id="card_mid" aria-labelledby="mid_heading">
+      <div class="card-header">
+        <h2 id="mid_heading">Midterm</h2>
+        <button type="button" class="reset-btn" onclick="resetTerm('mid')" aria-label="Reset Midterm inputs">Reset</button>
+      </div>
+
+      <label for="mid_pg_input">Prelim Grade (PG) <span class="hint">auto-filled after Prelim</span></label>
+      <input id="mid_pg_input" type="number" min="0" max="100" inputmode="decimal" placeholder="Prelim Grade">
+
+      <fieldset class="group">
+        <legend>Quizzes <span class="weight-tag">60%</span></legend>
+        <div class="input-grid">
+          <div class="input-item">
+          <input placeholder="Quiz 1 (e.g. 85 or 15/25)" id="mid_quiz1" type="text" inputmode="decimal">
+          <span class="pct-hint" id="mid_quiz1_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Quiz 2 (e.g. 85 or 15/25)" id="mid_quiz2" type="text" inputmode="decimal">
+          <span class="pct-hint" id="mid_quiz2_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Quiz 3 (e.g. 85 or 15/25)" id="mid_quiz3" type="text" inputmode="decimal">
+          <span class="pct-hint" id="mid_quiz3_pct"></span>
+        </div>
+        </div>
+        <div class="subresult" id="mid_quiz_avg">Average: —</div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Assignments <span class="weight-tag">20%</span></legend>
+        <div class="input-grid">
+          <div class="input-item">
+          <input placeholder="Assignment 1 (e.g. 85 or 15/25)" id="mid_assign1" type="text" inputmode="decimal">
+          <span class="pct-hint" id="mid_assign1_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Assignment 2 (e.g. 85 or 15/25)" id="mid_assign2" type="text" inputmode="decimal">
+          <span class="pct-hint" id="mid_assign2_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Assignment 3 (e.g. 85 or 15/25)" id="mid_assign3" type="text" inputmode="decimal">
+          <span class="pct-hint" id="mid_assign3_pct"></span>
+        </div>
+        </div>
+        <div class="subresult" id="mid_assign_avg">Average: —</div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Laboratory <span class="weight-tag">20%</span></legend>
+        <div class="input-grid">
+          <div class="input-item">
+          <input placeholder="Lab 1 (e.g. 85 or 15/25)" id="mid_lab1" type="text" inputmode="decimal">
+          <span class="pct-hint" id="mid_lab1_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Lab 2 (e.g. 85 or 15/25)" id="mid_lab2" type="text" inputmode="decimal">
+          <span class="pct-hint" id="mid_lab2_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Lab 3 (e.g. 85 or 15/25)" id="mid_lab3" type="text" inputmode="decimal">
+          <span class="pct-hint" id="mid_lab3_pct"></span>
+        </div>
+        </div>
+        <div class="subresult" id="mid_lab_avg">Average: —</div>
+      </fieldset>
+
+      <div class="cs-display" id="mid_cs_display">CS: —</div>
+
+      <label for="mid_exam">Midterm Exam (ME)</label>
+      <div class="input-item">
+        <input id="mid_exam" type="text" inputmode="decimal" placeholder="0–100 or e.g. 45/50">
+        <span class="pct-hint" id="mid_exam_pct"></span>
+      </div>
+
+      <button id="mid_btn" class="primary-btn" onclick="calcMidterm()">Compute Midterm Grade</button>
+      <div class="error-msg" id="mid_error" hidden>Enter or compute your Prelim Grade first.</div>
+
+      <div class="result-panel" id="mid_result_panel" hidden>
+        <div class="result-row" id="mid_tentative"></div>
+        <div class="result-grade" id="mid_result"></div>
+        <div class="result-row" id="mid_gpa"></div>
+        <div class="result-badge" id="mid_desc"></div>
+      </div>
+    </section>
 
     <!-- Final Card -->
-    <div class="card">
-      <h2>Final</h2>
-      <label>Enter Midterm Grade (if known)</label>
-      <input id="fin_mg_input" type="number" min="0" max="100" placeholder="Midterm Grade">
-      <label>Quizzes (%)</label>
-      <input placeholder="Quiz 1" id="fin_quiz1" type="number" min="0" max="100">
-      <input placeholder="Quiz 2" id="fin_quiz2" type="number" min="0" max="100">
-      <input placeholder="Quiz 3" id="fin_quiz3" type="number" min="0" max="100">
-      <div class="result" id="fin_quiz_avg"></div>
-      <label>Assignments (%)</label>
-      <input placeholder="Assignment 1" id="fin_assign1" type="number" min="0" max="100">
-      <input placeholder="Assignment 2" id="fin_assign2" type="number" min="0" max="100">
-      <input placeholder="Assignment 3" id="fin_assign3" type="number" min="0" max="100">
-      <div class="result" id="fin_assign_avg"></div>
-      <label>Laboratory (%)</label>
-      <input placeholder="Lab 1" id="fin_lab1" type="number" min="0" max="100">
-      <input placeholder="Lab 2" id="fin_lab2" type="number" min="0" max="100">
-      <input placeholder="Lab 3" id="fin_lab3" type="number" min="0" max="100">
-      <div class="result" id="fin_lab_avg"></div>
-      <label>Exam (%)</label>
-      <input id="fin_exam" type="number" min="0" max="100">
-      <button id="fin_btn" onclick="calcFinal()">Compute Final Grade</button>
-      <div class="result" id="fin_result"></div>
-      <div class="result" id="fin_gpa"></div>
-      <div class="result" id="fin_desc"></div>
-    </div>
+    <section class="card" id="card_fin" aria-labelledby="fin_heading">
+      <div class="card-header">
+        <h2 id="fin_heading">Final</h2>
+        <button type="button" class="reset-btn" onclick="resetTerm('fin')" aria-label="Reset Final inputs">Reset</button>
+      </div>
+
+      <label for="fin_mg_input">Midterm Grade (MG) <span class="hint">auto-filled after Midterm</span></label>
+      <input id="fin_mg_input" type="number" min="0" max="100" inputmode="decimal" placeholder="Midterm Grade">
+
+      <fieldset class="group">
+        <legend>Quizzes <span class="weight-tag">60%</span></legend>
+        <div class="input-grid">
+          <div class="input-item">
+          <input placeholder="Quiz 1 (e.g. 85 or 15/25)" id="fin_quiz1" type="text" inputmode="decimal">
+          <span class="pct-hint" id="fin_quiz1_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Quiz 2 (e.g. 85 or 15/25)" id="fin_quiz2" type="text" inputmode="decimal">
+          <span class="pct-hint" id="fin_quiz2_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Quiz 3 (e.g. 85 or 15/25)" id="fin_quiz3" type="text" inputmode="decimal">
+          <span class="pct-hint" id="fin_quiz3_pct"></span>
+        </div>
+        </div>
+        <div class="subresult" id="fin_quiz_avg">Average: —</div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Assignments <span class="weight-tag">20%</span></legend>
+        <div class="input-grid">
+          <div class="input-item">
+          <input placeholder="Assignment 1 (e.g. 85 or 15/25)" id="fin_assign1" type="text" inputmode="decimal">
+          <span class="pct-hint" id="fin_assign1_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Assignment 2 (e.g. 85 or 15/25)" id="fin_assign2" type="text" inputmode="decimal">
+          <span class="pct-hint" id="fin_assign2_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Assignment 3 (e.g. 85 or 15/25)" id="fin_assign3" type="text" inputmode="decimal">
+          <span class="pct-hint" id="fin_assign3_pct"></span>
+        </div>
+        </div>
+        <div class="subresult" id="fin_assign_avg">Average: —</div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Laboratory <span class="weight-tag">20%</span></legend>
+        <div class="input-grid">
+          <div class="input-item">
+          <input placeholder="Lab 1 (e.g. 85 or 15/25)" id="fin_lab1" type="text" inputmode="decimal">
+          <span class="pct-hint" id="fin_lab1_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Lab 2 (e.g. 85 or 15/25)" id="fin_lab2" type="text" inputmode="decimal">
+          <span class="pct-hint" id="fin_lab2_pct"></span>
+        </div>
+          <div class="input-item">
+          <input placeholder="Lab 3 (e.g. 85 or 15/25)" id="fin_lab3" type="text" inputmode="decimal">
+          <span class="pct-hint" id="fin_lab3_pct"></span>
+        </div>
+        </div>
+        <div class="subresult" id="fin_lab_avg">Average: —</div>
+      </fieldset>
+
+      <div class="cs-display" id="fin_cs_display">CS: —</div>
+
+      <label for="fin_exam">Final Exam (FE)</label>
+      <div class="input-item">
+        <input id="fin_exam" type="text" inputmode="decimal" placeholder="0–100 or e.g. 45/50">
+        <span class="pct-hint" id="fin_exam_pct"></span>
+      </div>
+
+      <button id="fin_btn" class="primary-btn" onclick="calcFinal()">Compute Final Grade</button>
+      <div class="error-msg" id="fin_error" hidden>Enter or compute your Midterm Grade first.</div>
+
+      <div class="result-panel" id="fin_result_panel" hidden>
+        <div class="result-row" id="fin_tentative"></div>
+        <div class="result-grade" id="fin_result"></div>
+        <div class="result-row" id="fin_gpa"></div>
+        <div class="result-badge" id="fin_desc"></div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    © 2025 Kyle Dominic Yap
+    © 2026 Kyle Dominic Yap
   </footer>
 
   <script src="Calculator.js"></script>
